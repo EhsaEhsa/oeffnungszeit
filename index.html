@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Heutige Öffnungszeit</title>
+<style>
+  body{
+    margin:0;
+    padding:6px 10px;
+    font-family:system-ui,Arial,sans-serif;
+    background:transparent;
+    font-size:16px;
+  }
+  #box{font-weight:700;}
+  .open{color:#0b7a3f;}    /* grün */
+  .closed{color:#c43030;}  /* rot */
+</style>
+</head>
+<body>
+
+<div id="box">Heutige Öffnungszeit: …</div>
+
+<script>
+  // Öffnungszeiten
+  const oeffnungszeiten = {
+    1: {txt:"12:00 – 20:00", open:true}, // Montag
+    2: {txt:"12:00 – 20:00", open:true},
+    3: {txt:"12:00 – 20:00", open:true},
+    4: {txt:"12:00 – 20:00", open:true}, // Donnerstag
+    5: {txt:"10:00 – 21:00", open:true}, // Freitag
+    6: {txt:"10:00 – 21:00", open:true}, // Samstag
+    0: {txt:"10:00 – 21:00", open:true}, // Sonntag
+  };
+
+  const heute = new Date().getDay();
+  const info = oeffnungszeiten[heute];
+  const box = document.getElementById("box");
+
+  box.textContent = "Heutige Öffnungszeit: " + info.txt;
+  box.className = info.open ? "open" : "closed";
+</script>
+
+</body>
+</html>
